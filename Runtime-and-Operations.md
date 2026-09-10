@@ -34,6 +34,13 @@ Platform-specific instructions live in [Installation](Installation).
 Wayfindr has been measured under a desk's worth of data — 50,000 conversations
 over twelve months. The figures, the hardware, and the gaps are published in the
 [performance baseline](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/performance-baseline.md).
+The real widget-to-Reverb path and populated agent replay have a separate
+[cobrowse performance baseline](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/cobrowse-performance-baseline.md).
+Concurrent signed-in agents and private-channel fan-out have a separate
+[Reverb capacity baseline](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/reverb-agent-capacity.md).
+Large-object-count attachment cleanup on local and disposable S3-compatible
+storage has a separate
+[attachment-retention capacity baseline](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/attachment-retention-capacity.md).
 
 Before that measurement, Wayfindr had never been run under load at all, and both
 queues rendered every matching row. What an operator should know:
