@@ -16,11 +16,19 @@ hosted runners and disposable bare-metal guests — **for the artifacts that wer
 tested, the most recent being `v0.3.2`**. `v0.7.0` adds ten migrations and has
 not been through that matrix; see [Releases](Releases).
 
-The Tier 1 and Tier 2 feature epics are closed on current `main`. The sole open
-`1.0.0` milestone criterion is
+The Tier 1 and Tier 2 feature epics are closed on current `main`. The remaining
+independent-install acceptance criterion is
 [#797](https://github.com/adamgreenwell/wayfindr/issues/797), a successful
 published-artifact install by somebody who is not the author. Its prerequisite
 release sequence is recorded under *Current Release and Acceptance Gates*.
+The open `1.0.0` milestone also includes
+[#970](https://github.com/adamgreenwell/wayfindr/issues/970)'s release
+preconditions, one of whose two gates — an active ruleset restricting `v*` tag
+creation — is now satisfied, while the other expires on its own on
+2026-09-24. #797 is not the milestone's only open issue.
+[#985](https://github.com/adamgreenwell/wayfindr/issues/985), the site-settings
+page length, closed on 2026-09-21: 11,333px to 7,610px of scroll, 23 sections
+to 17.
 
 ## Current Development Tree
 
@@ -69,7 +77,7 @@ until a stable artifact containing it is published and verified.
   until somebody saves one.
 
   The ordinary dashboard pages still intentionally rendered in English are the
-  agent home page, custom-role management, readiness, and support-code lookup.
+  agent home page, readiness, and support-code lookup.
   `DashboardLanguage::EXTRACTED_ROUTES` is the executable authority; it also
   includes writes and partials whose validation or refreshed content must match
   the page that invoked them. A write shared by translated and untranslated
@@ -299,8 +307,13 @@ are four different claims. None should be collapsed into the next one.
   copilot is assistive: a human reviews every suggestion before a visitor sees
   it. Four private captures under the same sixteen-case suite and prompt across
   three model/upstream routes produced one 16/16 pass and three machine-scored
-  failures. Gemini's three lexical fact misses await human adjudication. All
-  four were recorded within about 78 minutes, so this is point-in-time
+  failures. The owner's [September 10 adjudication](https://github.com/adamgreenwell/wayfindr/issues/762#issuecomment-5625334565)
+  found two Gemini misses were matcher brittleness and one was a real omission.
+  The [final disposition](https://github.com/adamgreenwell/wayfindr/issues/762#issuecomment-5625831620)
+  was no fixture or matcher change, preserving the recorded 13/16 failure.
+  #762 now waits on same-route evidence after meaningful elapsed time or a
+  model revision before revisiting ADR 0004. All four captures were recorded
+  within about 78 minutes, so this is point-in-time
   variability, not long-term drift resistance, model-revision evidence,
   provider approval, or visitor-runtime safety; #762 and the ADR boundary remain
   open and unchanged.
