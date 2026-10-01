@@ -2,7 +2,7 @@
 
 [Back to Home](Home)
 
-Wayfindr is pre-1.0. The latest public release is `v0.9.0` (September 24, 2026).
+The latest public release is `v1.1.0` (October 1, 2026).
 It is a support desk reachable by widget, email, and help centre, with a
 measurement surface of its own. Mailgun and Postmark can post directly to
 `POST /api/mail/inbound` when their matching verification is configured; the
@@ -12,34 +12,72 @@ compatible. Public `v0.7.0` predates direct-provider support. See the
 
 Self-hosting and upgrades from public artifacts have been proved repeatable on
 hosted runners and disposable bare-metal guests. The newest public-artifact
-hosted runs cover a `v0.9.0` clean install and `v0.2.0 → v0.9.0` upgrade with a
+hosted runs cover a `v1.1.0` clean install and `v0.2.0 → v1.1.0` upgrade with a
 custom backup queue. The newest owner-operated bare-metal guest evidence still
 covers `v0.3.2`; see [Releases](Releases).
 
-The Tier 1 and Tier 2 feature epics are closed in `v0.9.0`. The remaining
-independent-install acceptance criterion is
-[#797](https://github.com/adamgreenwell/wayfindr/issues/797), a successful
-published-artifact install by somebody who is not the author. The tag
-preconditions recorded in
+The Tier 1 and Tier 2 feature epics are closed in `v0.9.0`. The
+independent-install acceptance criterion,
+[#797](https://github.com/adamgreenwell/wayfindr/issues/797), closed on
+September 29, 2026: somebody who is not the author installed Wayfindr on a
+clean Ubuntu VM using only the public documentation and got it running. The
+owner decided that install is enough for `1.0.0`; the non-author upgrade #994's
+scope also named was not required, and `v1.0.0` published on September 30. The
+tag preconditions recorded in
 [#970](https://github.com/adamgreenwell/wayfindr/issues/970) were satisfied
-before `v0.9.0` published; they do not satisfy #797. The next work toward
-`1.0.0` also includes the account area described in
-[#994](https://github.com/adamgreenwell/wayfindr/issues/994).
+before `v0.9.0` published. The account area that
+[#994](https://github.com/adamgreenwell/wayfindr/issues/994) scoped for `1.0.0`
+finished its restructure in `v0.11.0`, after the sidebar in `v0.10.0`.
 [#985](https://github.com/adamgreenwell/wayfindr/issues/985), the site-settings
 page length, closed on 2026-09-21: 11,333px to 7,610px of scroll, 23 sections
 to 17.
 
-## What's in `v0.9.0`
+## What's in `v1.1.0`
 
-This section describes public `v0.9.0`. Some foundation was available in older
+This section describes public `v1.1.0`. Some foundation was available in older
 releases; consult the release notes when operating one of those artifacts.
+
+`v1.1.0` changes, relative to `v1.0.0`: a contact can be erased on request,
+from an "Erase this contact" section on their profile that removes everything
+Wayfindr holds about that person and keeps their tickets as work items with
+the personal content removed; erasures survive a restore, because each is also
+recorded in `storage/app/erasure-ledger/` on the storage volume, which backups
+do not carry, and a restore erases again anyone the archive brings back; and an
+"Export this contact" section downloads one ZIP of everything held about that
+person, with agents and operators shown by role, not by name. Both need the new
+Handle data requests permission, which Owners and Admins have and custom roles
+can be given alongside Manage contacts. It needs no operator action, and five
+migrations run themselves. Keep `storage/app/erasure-ledger/` alongside your
+backups. [ADR 0026](https://github.com/adamgreenwell/wayfindr/blob/main/docs/decisions/0026-erasing-and-exporting-a-visitor.md)
+records the design.
+
+`v1.0.0` changes, relative to `v0.11.0`: none in the application. It is the
+first release whose version number carries the operator-action signal: only a
+new major can ask an operator for anything beyond pulling and restarting, a
+minor adds features and self-migrating schema, and a patch only fixes.
+
+`v0.11.0` changes, relative to `v0.10.0`: the account area is reorganised, with
+a Team page for the roster, site access and team alerts, API tokens and
+outbound webhooks as two tabs, and each Integrations connection's settings
+folded under its row; a failed provider connection form no longer stores its
+API token or webhook secret in the session; and dependencies are refreshed,
+including the Laravel AI SDK 1.0.
+
+`v0.10.0` changes, relative to `v0.9.0`: replies to email conversations are
+delivered (their email never rendered before, and the replies `v0.9.0` queued
+from the conversation page or the API send after the upgrade); a visitor who
+left an address while the desk was away gets the
+reply by email; replies written on a linked ticket's page are emailed too; the
+account area has a context sidebar; and the widget is served minified. The
+[release notes](https://github.com/adamgreenwell/wayfindr/blob/main/CHANGELOG.md)
+list the rest.
 
 - Widget install, visitor identity, live chat, agent replies, and durable
   tickets.
 - **Email as a second channel**: mail opens and continues conversations, so a
   customer replying to a notification is no longer replying into nothing.
-  `v0.9.0` verifies Mailgun and Postmark directly and retains the original
-  Wayfindr-signed proxy contract for existing integrations.
+  `v0.9.0` and later verify Mailgun and Postmark directly and retain the
+  original Wayfindr-signed proxy contract for existing integrations.
 - **A help centre**: articles written in the dashboard and searchable from
   inside the widget, so a visitor can find the answer before asking.
 - **A public API and outbound webhooks**: scoped tokens provide read and narrow
@@ -266,19 +304,59 @@ sandbox rather than a real VM, warmed the image cache before timing, used
 localhost over HTTP, skipped public-origin and TLS/local-CA paths, and was
 performed by an AI agent rather than a human non-author.
 
-The `v0.9.0` tag at `b9ae8bcc` and its
-[release workflow](https://github.com/adamgreenwell/wayfindr/actions/runs/36002701167)
-verify the published manifest, multi-architecture image and digest, GitHub
-Release, and stable aliases. Separate hosted runs now verify a
-[public-artifact clean install](https://github.com/adamgreenwell/wayfindr/actions/runs/36008767661)
+The `v1.1.0` tag at `9b634b23` and its
+[release workflow](https://github.com/adamgreenwell/wayfindr/actions/runs/36875096725)
+verify the published manifest, multi-architecture image and digest
+(`sha256:ef0f50c987aa56a796e627c93197c3bb5a8588fbb6f1fc43056c598681d05905`),
+GitHub Release, and stable `1.1` and `latest` aliases. Separate hosted runs
+verify a
+[public-artifact clean install](https://github.com/adamgreenwell/wayfindr/actions/runs/36881545824)
 and a
-[`v0.2.0 → v0.9.0` upgrade with a custom backup queue](https://github.com/adamgreenwell/wayfindr/actions/runs/36008785768).
-A separate [fresh-install operator probe](https://github.com/adamgreenwell/wayfindr/actions/runs/36013000938)
-matched the published image digest and read `Wayfindr version: v0.9.0` from
-rendered authenticated `/operator` after install and after restore. Those
-synthetic runs do not satisfy the human non-author install required by
-[#797](https://github.com/adamgreenwell/wayfindr/issues/797). Record that run's
-stops and fix what it surfaces before claiming `1.0.0` acceptance.
+[`v0.2.0 → v1.1.0` upgrade with a custom backup queue](https://github.com/adamgreenwell/wayfindr/actions/runs/36881550403).
+Both read `Wayfindr version: v1.1.0` from authenticated `/operator` after the
+install or upgrade and after restore, and the upgrade matched the published
+image digest.
+
+Before it, the `v1.0.0` tag at `d6e5875e` and its
+[release workflow](https://github.com/adamgreenwell/wayfindr/actions/runs/36720553755)
+verified the published manifest, multi-architecture image and digest, GitHub
+Release, and stable aliases. Separate hosted runs verified a
+[public-artifact clean install](https://github.com/adamgreenwell/wayfindr/actions/runs/36723360923)
+and a
+[`v0.2.0 → v1.0.0` upgrade with a custom backup queue](https://github.com/adamgreenwell/wayfindr/actions/runs/36723365996).
+Both matched the published image digest and read `Wayfindr version: v1.0.0`
+from rendered authenticated `/operator` after install and after restore.
+
+Before it, the `v0.11.0` tag at `2bb7d5e3` and its
+[release workflow](https://github.com/adamgreenwell/wayfindr/actions/runs/36610124239)
+verified the published manifest, multi-architecture image and digest, GitHub
+Release, and stable aliases. Separate hosted runs verified a
+[public-artifact clean install](https://github.com/adamgreenwell/wayfindr/actions/runs/36613505205)
+and a
+[`v0.2.0 → v0.11.0` upgrade with a custom backup queue](https://github.com/adamgreenwell/wayfindr/actions/runs/36613509014).
+Both matched the published image digest and read `Wayfindr version: v0.11.0`
+from rendered authenticated `/operator` after install and after restore.
+
+Before it, the `v0.10.0` tag at `665faf09` and its
+[release workflow](https://github.com/adamgreenwell/wayfindr/actions/runs/36460298707)
+verified the published manifest, multi-architecture image and digest, GitHub
+Release, and stable aliases. Separate hosted runs verified a
+[public-artifact clean install](https://github.com/adamgreenwell/wayfindr/actions/runs/36463449869)
+and a
+[`v0.2.0 → v0.10.0` upgrade with a custom backup queue](https://github.com/adamgreenwell/wayfindr/actions/runs/36463452977).
+Both matched the published image digest and read `Wayfindr version: v0.10.0`
+from rendered authenticated `/operator` after install and after restore.
+
+Before it, the `v0.9.0` tag at `b9ae8bcc` and its
+[release workflow](https://github.com/adamgreenwell/wayfindr/actions/runs/36002701167)
+verified that release the same way, with a
+[public-artifact clean install](https://github.com/adamgreenwell/wayfindr/actions/runs/36008767661),
+a [`v0.2.0 → v0.9.0` upgrade with a custom backup queue](https://github.com/adamgreenwell/wayfindr/actions/runs/36008785768)
+and a [fresh-install operator probe](https://github.com/adamgreenwell/wayfindr/actions/runs/36013000938)
+that read `Wayfindr version: v0.9.0`. None of these
+synthetic runs was the human non-author install that
+[#797](https://github.com/adamgreenwell/wayfindr/issues/797) required; that
+install happened separately, on September 29, 2026, on a clean Ubuntu VM.
 
 Publication, an install from the public artifact, and human acceptance are
 separate claims.
