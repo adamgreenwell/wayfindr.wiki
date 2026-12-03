@@ -5,20 +5,49 @@ a help centre, consent-based cobrowsing, and durable ticketing — with reportin
 over the conversations and tickets it handles. The project reached `v1.0.0` on
 September 30, 2026.
 
-The latest public release is `v1.3.0`, at `1bae329c`, published October 10,
-2026. All five exact-main CI jobs and the guarded publisher passed; independent
-readback verified Release assets, manifest, both amd64/arm64 OCI chains and
-stable aliases. This release publishes the Docker 29 correction, helper `0.5.0`
-and its separate supported upgrade CLI. An enrolled 1.2.0 host must upgrade
-its helper separately; an application image pull cannot replace host code.
-No operator action or migration is required; standing backup-queue guidance
-remains. See [Releases](Releases) for the public receipt and exact identities.
-The real 1.2.0 → 1.3.0 minor pair is available, but managed application
-qualification remains open with zero qualified scenarios. Development `main`
-is `1.4.0-dev` after PR #1136; that reset published no release.
+The latest stable release is [`v1.7.1`](https://github.com/adamgreenwell/wayfindr/releases/tag/v1.7.1)
+at `c47a3d6f`, published December 3, 2026. It needs no operator action,
+migration or configuration change; read its [tagged changelog](https://github.com/adamgreenwell/wayfindr/blob/v1.7.1/CHANGELOG.md).
+The tagged source includes host helper `0.11.0` for explicit opt-in
+enrollment. Replacing an installed helper remains a separate root-only
+upgrade; an application image update preserves it. Two ordinary
+`v1.7.0` → `v1.7.1` patch updates passed on separate fresh ARM64 guests
+using Docker's classic and containerd image stores, with published images,
+trusted HTTPS origin and authenticated private realtime checks. Those
+synthetic runs do not cover populated support data or a separate-VM
+protective-archive restore. The [full acceptance matrix](https://github.com/adamgreenwell/wayfindr/issues/1115)
+remains **0/100**, and managed updates are **not qualified for production
+use**.
 
-The previous public release is `v1.2.0`. Its ARM64 published-source install,
-enrollment, idle restart/reboot and separate ordinary restore passed over
+## October 2026 checkpoint
+
+At the October 12 checkpoint, the latest public release was [`v1.4.4`](https://github.com/adamgreenwell/wayfindr/releases/tag/v1.4.4),
+at `8ce37cb4`, dated October 12, 2026. Exact-main CI and the guarded publisher
+passed. Separate root and independent audits verified Release/assets, the source
+archive, both architecture OCI chains and static baked identities, and stable
+aliases. Helper `0.10.0` checks the serving source's trusted configured origin
+before maintenance ownership. It remains a separate administrator upgrade;
+application image updates preserve the installed helper. No operator action or
+migration is required for the application; standing notices remain. See
+[Releases](Releases) and the [public receipt](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/evidence/managed-update/2026-10-12-v1.4.4-publication.json).
+The October 13 fresh `v1.4.3` → `v1.4.4` attempt passed separate helper 0.10
+installation and pre-Start continuity checks, then one Start ended in
+`recovery_required` / `runtime_verification_failed` after mutation. Five saved
+target-role layout/readiness checks pass; complete runtime verification,
+recovery and separate-VM restore remain unaccepted. Its Source and Restore
+holds and all older held operations remain preserved. Managed updates remain
+**not qualified for production use**, with **0/100** scenarios qualified. The
+[dated failure receipt](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/evidence/managed-update/2026-10-13-v1.4.4-runtime-verification.json)
+separates the later TCP timeout with zero TLS attempts and current firewall-policy
+inference from the unknown historical refusal cause. Before Start on a separately
+approved additional fresh pair, check web/migration access to its configured
+public HTTPS and external object store, then normal TLS; keep any lab rules
+scoped and Restore's own CA/bundle independent. Existing holds are not repair
+targets. At that checkpoint, development source was `1.5.0-dev`;
+that reset published no release.
+
+Earlier `v1.2.0` evidence covers its ARM64 published-source install,
+enrollment, idle restart/reboot and separate ordinary restore over
 private HTTP. Those observations and older dated evidence remain on
 [Disposable VM Evidence](Disposable-VM-Evidence) and [Releases](Releases).
 

@@ -9,7 +9,110 @@ pulling and restarting, a minor adds features and self-migrating schema, and a
 patch only fixes. The release notes and manifest remain the authoritative
 detail.
 
-The latest public release is
+## Current publication: v1.7.1 and helper 0.11.0
+
+The latest stable release is [`v1.7.1`](https://github.com/adamgreenwell/wayfindr/releases/tag/v1.7.1)
+at `c47a3d6f342d4ba98c11b1e7353942320b45f0ec`, published December 3,
+2026. The [attached manifest](https://github.com/adamgreenwell/wayfindr/releases/download/v1.7.1/release-manifest.json)
+and [image digest](https://github.com/adamgreenwell/wayfindr/releases/download/v1.7.1/release-image-digest.txt)
+identify the official artifacts. This patch tightens ClamAV attachment
+verdict handling and refreshes dependencies. It needs no operator action,
+migration or configuration change; read the [tagged changelog](https://github.com/adamgreenwell/wayfindr/blob/v1.7.1/CHANGELOG.md).
+
+The tagged source includes host helper `0.11.0` for explicit opt-in
+enrollment. Replacing an installed helper remains a separate root-only
+upgrade; application images preserve it. Two ordinary `v1.7.0` →
+`v1.7.1` patch updates passed on separate fresh ARM64 guests using Docker's
+classic and containerd image stores, with published images, trusted HTTPS
+origin and authenticated private realtime checks. Those synthetic runs do
+not cover populated support data or a separate-VM protective-archive
+restore. The [full acceptance matrix](https://github.com/adamgreenwell/wayfindr/issues/1115)
+remains **0/100**, and managed updates are **not qualified for production
+use**. The [operator runbook](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/managed-updater.md)
+covers enrollment and same-operation recovery.
+
+## October 12 checkpoint: v1.4.4 and helper 0.10.0
+
+At that checkpoint, the latest public release was [`v1.4.4`](https://github.com/adamgreenwell/wayfindr/releases/tag/v1.4.4),
+at `8ce37cb41cc2b0a94d3ca038ee0b29164ea539b4`, with release notes dated
+October 12, 2026. All five [exact-main CI jobs](https://github.com/adamgreenwell/wayfindr/actions/runs/38301307593)
+and the [guarded publisher](https://github.com/adamgreenwell/wayfindr/actions/runs/38321421228)
+passed. Root and independent public audits verified the Release/assets, exact
+source archive, both amd64/arm64 OCI chains and static baked identities, and
+`1.4.4`/`1.4`/`latest` aliases. The [publication receipt](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/evidence/managed-update/2026-10-12-v1.4.4-publication.json)
+records the exact public identities and verification limits.
+
+Helper `0.10.0`, protocol 1, checks the serving source's configured origin with
+normal TLS and fresh release/key-bound proof before taking maintenance
+ownership. It remains a separate root-only administrator upgrade; pulling an
+application image does not replace an installed helper. No operator action or
+migration is required for the application release; standing notices remain.
+
+The October 13 fresh AMD64/classic public `v1.4.3` → `v1.4.4` attempt passed
+its separate helper 0.10 installation and pre-Start continuity checks. One
+ordinary HTTPS Start returned 202, then native captures found
+`recovery_required` / `runtime_verification_failed` after mutation. Saved
+Docker layout and readiness checks pass for all five target roles; configuration
+promotion and runtime verification remain incomplete. The [dated failed-attempt
+receipt](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/evidence/managed-update/2026-10-13-v1.4.4-runtime-verification.json)
+records the exact limits. The October 13 Source and Restore holds, and all
+older held operations, were preserved without recovery or Source handoff to
+Restore at that checkpoint.
+Managed updates are **not qualified for production use**, with **0/100** managed
+scenarios qualified. At that checkpoint, U8/#1115, U9/#1116, #1153 and
+epic #1107 were open.
+
+A later container-to-own-public-HTTPS connection timed out before TLS. A
+read-only policy capture supports a current routing/firewall inference: traffic
+from the same bridge bypasses public-port DNAT and reaches local INPUT without
+an allow before default DROP. No packet trace or historical first-cause proof
+was captured, and certificate trust remains untested by that diagnostic.
+Before Start on a separately approved additional fresh pair, admit configured
+public HTTPS and external S3/object-store reachability from web and managed
+migration contexts, then normal TLS and client access. Any lab rules must stay
+scoped to that VM's own application bridge and exact endpoints, preserving the
+existing SSH restriction. Restore keeps its own CA/bundle outside attachment
+restore scope; a Source-side fixture proof does not establish container access
+or external-object transfer. See the [pre-Start admission boundary](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/managed-update-qualification.md#configured-origin-trust-before-start).
+
+At that checkpoint, development source identified `1.5.0-dev`. The
+required-action declaration remains empty; standing notices and all retained
+release history remain intact. This housekeeping publishes no release and does
+not choose its feature scope.
+
+## Dated v1.4.0 publication (October 10, 2026)
+
+Public [`v1.4.0`](https://github.com/adamgreenwell/wayfindr/releases/tag/v1.4.0)
+is frozen at `0f4312f8f7bfae7dae556ea547fccda2cf66f43e`.
+All five [exact-main CI jobs](https://github.com/adamgreenwell/wayfindr/actions/runs/38086965749)
+and the [guarded publisher](https://github.com/adamgreenwell/wayfindr/actions/runs/38098816963)
+passed. Independent public verification and a separate raw-evidence audit passed
+for the Release, manifest/digest assets, exact source declarations, both
+amd64/arm64 OCI platform/config/RootFS chains and `1.4.0`/`1.4`/`latest` aliases.
+The release notes retain October 10, the release commit's date; public artifact
+verification completed October 11 UTC (October 10 EDT).
+
+The [publication receipt](https://github.com/adamgreenwell/wayfindr/blob/main/docs/self-hosting/evidence/managed-update/2026-10-10-v1.4.0-publication.json)
+records OCI index
+`sha256:8f3b05ddfc368e8f902ea8328e9b07c962313635975ae6a948ba3797c6b8a482`
+and manifest SHA256
+`f2ef6656df388ad991861426508b74249652f62b2d80e85439856c1074ff4ed9`.
+
+Helper `0.6.0`, protocol 1, corrects Docker process listings and supports
+separate root-only replacement of exact published `0.4.0` and `0.5.0` bundles.
+Normal replacement remains idle-only. The explicit active-operation bridge
+preserves one admitted failed apply; application recovery remains a separate
+administrator action. Pulling an application image does not replace host helper
+code. No operator action or migration is required for the application release;
+standing backup-queue guidance remains.
+
+The real `v1.2.0` → `v1.4.0` minor pair is available for native testing.
+Publication does not qualify managed protection/apply, reboot, fault recovery
+or separate-VM restore. Managed updates remain **not qualified for production
+use**, with zero of 100 managed scenarios qualified. U8/#1115, U9/#1116,
+#1140 and epic #1107 remain open.
+
+An earlier public release was
 [`v1.3.0`](https://github.com/adamgreenwell/wayfindr/releases/tag/v1.3.0), at
 `1bae329c4e349017716827dd0ce26b9ba7f9f2ac`.
 [Exact-main CI 38056674067](https://github.com/adamgreenwell/wayfindr/actions/runs/38056674067)
@@ -33,13 +136,13 @@ managed protection/apply, recovery, native AMD64 behavior or the full matrix.
 U8/#1115, U9/#1116, #1131 and epic #1107 remain open with zero qualified
 managed scenarios.
 
-Development `main` is now `1.4.0-dev` after
+At that publication, development `main` advanced to `1.4.0-dev` after
 [PR #1136](https://github.com/adamgreenwell/wayfindr/pull/1136), merge
 `a61445dcf5d67713f61d082cd389876b1d9f2e46`; all five
 [exact-main CI jobs](https://github.com/adamgreenwell/wayfindr/actions/runs/38059773227)
 passed. This version change did not publish another release.
 
-The previous public release is
+An earlier public release is
 [`v1.2.0`](https://github.com/adamgreenwell/wayfindr/releases/tag/v1.2.0), at
 `56374e9574ed84616aae430d06589cfe2f0b33a0`.
 [Exact-main CI 38006329309](https://github.com/adamgreenwell/wayfindr/actions/runs/38006329309)
@@ -116,11 +219,15 @@ are recorded below.
   published artifacts and operator-facing notes.
 - [`CHANGELOG.md`](https://github.com/adamgreenwell/wayfindr/blob/main/CHANGELOG.md)
   for the cumulative change history.
-- The [attached `v1.3.0` manifest](https://github.com/adamgreenwell/wayfindr/releases/download/v1.3.0/release-manifest.json),
-  [tagged declaration](https://github.com/adamgreenwell/wayfindr/blob/v1.3.0/release.json)
-  and [retained history](https://github.com/adamgreenwell/wayfindr/blob/v1.3.0/releases/history.json)
+- The [attached `v1.7.1` manifest](https://github.com/adamgreenwell/wayfindr/releases/download/v1.7.1/release-manifest.json),
+  [tagged declaration](https://github.com/adamgreenwell/wayfindr/blob/v1.7.1/release.json)
+  and [retained history](https://github.com/adamgreenwell/wayfindr/blob/v1.7.1/releases/history.json)
   describe the current public artifact. Prior release actions still apply to
   installations that skipped them.
+- The [attached `v1.4.4` manifest](https://github.com/adamgreenwell/wayfindr/releases/download/v1.4.4/release-manifest.json),
+  [tagged declaration](https://github.com/adamgreenwell/wayfindr/blob/v1.4.4/release.json)
+  and [retained history](https://github.com/adamgreenwell/wayfindr/blob/v1.4.4/releases/history.json)
+  describe that earlier public artifact.
 - The [attached `v1.2.0` manifest](https://github.com/adamgreenwell/wayfindr/releases/download/v1.2.0/release-manifest.json),
   [tagged declaration](https://github.com/adamgreenwell/wayfindr/blob/v1.2.0/release.json)
   and [retained history](https://github.com/adamgreenwell/wayfindr/blob/v1.2.0/releases/history.json)
@@ -135,9 +242,8 @@ are recorded below.
   `v0.9.0` host-managed PHP runtime action for an install upgrading from
   before it.
 - [Current `release.json`](https://github.com/adamgreenwell/wayfindr/blob/main/release.json)
-  is separate from the immutable published manifest. Development `main` is
-  `1.4.0-dev`; empty current actions do not replace the history carried by
-  `v1.3.0`.
+  is separate from the immutable published manifest. Its empty action list
+  does not replace the skipped-release history carried by `v1.7.1`.
 
 Official images carry their release and commit identity. Source builds identify
 their development lineage, and only a clean build supplied with its commit can
